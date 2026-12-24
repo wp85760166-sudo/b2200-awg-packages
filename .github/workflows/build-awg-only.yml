@@ -104,6 +104,10 @@ jobs:
           make tools/compile -j$(nproc)
           make toolchain/compile -j$(nproc)
           make target/linux/compile -j$(nproc)
+          # 强制将内核 vermagic 锁定为路由器当前的哈希值
+          echo "01b432f4f3a6267eab676e0965e01e82" > build_dir/target-arm_cortex-a7+neon-vfpv4_musl_eabi/linux-ipq40xx_generic/linux-6.12.122/.vermagic
+          cp build_dir/target-arm_cortex-a7+neon-vfpv4_musl_eabi/linux-ipq40xx_generic/linux-6.12.122/.vermagic staging_dir/target-arm_cortex-a7+neon-vfpv4_musl_eabi/pkginfo/kernel.vermagic 2>/dev/null || true
+          make package/kernel/linux/compile -j$(nproc)
           make package/kmod-amneziawg/compile -j$(nproc) V=s
           make package/amneziawg-tools/compile -j$(nproc) V=s
           make package/luci-proto-amneziawg/compile -j$(nproc) V=s
