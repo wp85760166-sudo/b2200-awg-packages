@@ -104,7 +104,9 @@ jobs:
           make tools/compile -j$(nproc)
           make toolchain/compile -j$(nproc)
           make target/linux/compile -j$(nproc)
-          make package/awg-openwrt/compile -j$(nproc) V=s
+          make package/kmod-amneziawg/compile -j$(nproc) V=s
+          make package/amneziawg-tools/compile -j$(nproc) V=s
+          make package/luci-proto-amneziawg/compile -j$(nproc) V=s
 
       - name: Organize output files
         run: |
