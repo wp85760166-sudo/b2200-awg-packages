@@ -96,26 +96,29 @@ jobs:
           print(block_896)
           ' "$DTSI_FILE"
 
-      - name: Compile firmware
+      - name: Compile AmneziaWG v3.1 APK
         working-directory: openwrt
         run: |
-          make -j$(nproc) || make -j1 V=s
+          make tools/compile -j$(nproc)
+          make toolchain/compile -j$(nproc)
+          make target/linux/compile -j$(nproc)
+          make package/awg-openwrt/compile -j$(nproc) V=s
 
       - name: Organize output files
         run: |
           mkdir -p release_files
-          cp openwrt/bin/targets/ipq40xx/generic/*gl-b2200* release_files/
+          find openwrt/bin/ -name "*amneziawg*.apk" -exec cp {} release_files/ \;
           ls -lh release_files/
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GL-B2200-OpenWrt-25.12.7-896MHz
+          name: GL-B2200-AmneziaWG-3.1-APK
           path: release_files/*
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: b2200-25.12.7-896mhz-${{ github.run_number }}
-          name: GL-B2200 OpenWrt 25.12.7 (896MHz OC) #${{ github.run_number }}
+          tag_name: b2200-awg3.1-${{ github.run_number }}
+          name: GL-B2200 AmneziaWG v3.1 APK (#${{ github.run_number }})
           files: release_files/*
